@@ -1,682 +1,355 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎰 Conseguí tu Bono de Bienvenida</title>
+  <title>Casino VIP</title>
 
+  <!-- Letras elegantes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
-
-  <script>
-    const PIXEL_ID = '1787042329000688';
-
-    const WHATSAPP_NUMEROS = [
-      { telefono: '5492236797624', activo: true },
-      { telefono: '5492230000001', activo: true },
-      { telefono: '5492230000002', activo: true },
-      { telefono: '5492230000003', activo: true }
-    ];
-  </script>
-
-  <!-- META PIXEL -->
-  <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', PIXEL_ID);
-    fbq('track', 'PageView');
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     body {
       font-family: 'DM Sans', sans-serif;
-      background: linear-gradient(135deg, #180f22, #291735, #211d3d);
+      color: #fff;
       min-height: 100vh;
-      color: white;
-      padding-bottom: 90px;
+      background:
+        radial-gradient(circle at 15% 10%, #8d4ca8 0, transparent 35%),
+        radial-gradient(circle at 90% 80%, #c64e91 0, transparent 35%),
+        linear-gradient(145deg, #180d29, #32123e 55%, #190d2d);
+      overflow-x: hidden;
     }
 
-    .header {
-      background: linear-gradient(90deg, #291735, #160f22);
-      border-bottom: 2px solid #f5a6d8;
-      padding: 16px 20px;
+    .container {
+      width: 100%;
+      max-width: 950px;
+      margin: auto;
+      padding: 25px 18px 45px;
       text-align: center;
     }
 
-    .header-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 25px;
-      font-weight: 900;
-      color: #ffc4e8;
-      letter-spacing: 2px;
-    }
-
-    .header-sub {
-      font-size: 11px;
-      color: #c9b5d2;
-      margin-top: 3px;
-      letter-spacing: 1px;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 35px 20px 20px;
-    }
-
-    .badge {
+    .top-label {
       display: inline-block;
-      background: rgba(245,166,216,.15);
-      border: 1px solid #f5a6d8;
-      color: #ffc4e8;
+      padding: 9px 22px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 30px;
+      background: rgba(255,255,255,.10);
+      color: #ffd9f0;
       font-size: 12px;
-      font-weight: bold;
-      padding: 7px 18px;
-      border-radius: 20px;
-      margin-bottom: 18px;
-      letter-spacing: 1px;
+      letter-spacing: 3px;
+      margin-bottom: 25px;
     }
 
-    .hero h1 {
+    h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 36px;
-      font-weight: 900;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 span {
-      color: #ffc4e8;
-      text-shadow: 0 0 20px rgba(245,166,216,.5);
-    }
-
-    .hero-sub {
-      font-size: 16px;
-      color: #e0d2e8;
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: 1.05;
+      color: #fff;
+      text-shadow: 0 4px 25px rgba(255,120,205,.4);
       margin-bottom: 15px;
     }
 
-    .timer-container {
-      background: rgba(190,140,235,.12);
-      border: 1px dashed #c69af0;
-      border-radius: 12px;
-      padding: 12px 15px;
-      margin: 0 20px 22px;
-      text-align: center;
-      font-size: 13px;
-      color: #e2c8ff;
+    h1 span {
+      display: block;
+      color: #ffb6e2;
     }
 
-    .timer-container strong {
-      color: #ffc4e8;
+    .subtitle {
+      color: #f4d9f0;
       font-size: 17px;
-      font-family: monospace;
+      line-height: 1.6;
+      max-width: 620px;
+      margin: 0 auto 30px;
     }
 
-    @keyframes pulso {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.02); }
-      100% { transform: scale(1); }
+    .main-card {
+      position: relative;
+      max-width: 680px;
+      margin: 30px auto;
+      padding: 35px 22px;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,.35);
+      background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.06));
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      backdrop-filter: blur(12px);
     }
 
-    .bono-box {
-      background: linear-gradient(135deg, #ffc4e8, #b98be8);
-      border-radius: 20px;
-      padding: 25px 20px;
-      margin: 0 20px 25px;
-      text-align: center;
-      box-shadow: 0 8px 32px rgba(198,154,240,.3);
-      cursor: pointer;
-      animation: pulso 2s infinite ease-in-out;
+    .gift {
+      font-size: 58px;
+      margin-bottom: 12px;
     }
 
-    .bono-titulo {
-      color: #291735;
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    .bono-monto {
+    .main-card h2 {
       font-family: 'Playfair Display', serif;
-      color: #291735;
-      font-size: 76px;
-      font-weight: 900;
+      font-size: clamp(28px, 5vw, 42px);
+      color: #ffd1ec;
+      margin-bottom: 12px;
+    }
+
+    .bonus {
+      font-size: clamp(55px, 10vw, 90px);
+      font-weight: 800;
       line-height: 1.1;
-      margin: 8px 0;
+      color: #fff;
+      text-shadow: 0 0 25px #f47cc9;
+      margin: 15px 0;
     }
 
-    .bono-monto-sub {
-      color: #291735;
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 8px;
+    .bonus small {
+      font-size: 25px;
+      color: #ffb9e5;
     }
 
-    .bono-desc {
-      color: #48264f;
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .bono-cta-hint {
-      margin-top: 14px;
-      font-size: 13px;
-      color: #56305f;
-      font-weight: 800;
-    }
-
-    .beneficios {
-      padding: 0 20px 20px;
-    }
-
-    .beneficio-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(245,166,216,.18);
-      border-radius: 13px;
-      padding: 15px;
-      margin-bottom: 11px;
-    }
-
-    .beneficio-icon {
-      font-size: 26px;
-      min-width: 36px;
-      text-align: center;
-    }
-
-    .beneficio-texto strong {
-      display: block;
-      font-size: 15px;
-      color: #ffc4e8;
-      font-weight: 800;
-    }
-
-    .beneficio-texto span {
-      font-size: 12px;
-      color: #c9b5d2;
-    }
-
-    .urgencia {
-      background: rgba(224,133,184,.1);
-      border: 1px solid rgba(245,166,216,.3);
-      border-radius: 13px;
-      padding: 15px;
-      margin: 0 20px 22px;
-      text-align: center;
-      font-size: 14px;
-      color: #f2b9dc;
-    }
-
-    .urgencia strong {
-      color: #ffc4e8;
-    }
-
-    .cta-section {
-      padding: 0 20px 15px;
-    }
-
-    .btn-whatsapp {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      padding: 19px;
-      background: linear-gradient(135deg, #d98ac5, #9368c8);
-      color: white;
-      border-radius: 15px;
-      font-size: 19px;
-      font-weight: 900;
-      font-family: 'DM Sans', sans-serif;
-      box-shadow: 0 6px 24px rgba(190,140,235,.35);
-      cursor: pointer;
-      border: none;
-      animation: pulso 2s infinite ease-in-out;
-    }
-
-    .btn-sub {
-      text-align: center;
-      font-size: 12px;
-      color: #e9b8df;
-      margin-top: 10px;
-      font-weight: 700;
-    }
-
-    .floating-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: rgba(24,15,34,.95);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(245,166,216,.25);
-      padding: 10px 20px;
-      display: flex;
-      justify-content: center;
-      z-index: 999;
-    }
-
-    .floating-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      max-width: 420px;
-      padding: 15px;
-      background: linear-gradient(135deg, #d98ac5, #9368c8);
-      color: white;
-      border-radius: 13px;
+    .description {
+      color: #f6e5f4;
       font-size: 16px;
-      font-weight: 900;
-      font-family: 'DM Sans', sans-serif;
-      cursor: pointer;
-      border: none;
+      line-height: 1.7;
+      margin-bottom: 25px;
     }
 
-    .live-toast {
-      position: fixed;
-      top: 75px;
-      left: 15px;
-      background: rgba(35,22,48,.96);
-      border: 1px solid rgba(245,166,216,.4);
-      border-left: 4px solid #f5a6d8;
-      padding: 12px 15px;
-      border-radius: 10px;
-      font-size: 12px;
-      color: white;
-      z-index: 998;
-      opacity: 0;
-      transform: translateY(-10px);
-      transition: all .4s ease;
-      pointer-events: none;
-      max-width: 280px;
-    }
-
-    .live-toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .live-toast span {
-      color: #ffc4e8;
-      font-weight: bold;
-    }
-
-    .social-proof {
-      padding: 15px 20px;
-      text-align: center;
-    }
-
-    .avatares {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 8px;
-    }
-
-    .avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2px solid #291735;
-      margin-left: -8px;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #493653;
-    }
-
-    .social-texto {
-      font-size: 13px;
-      color: #c9b5d2;
-    }
-
-    .social-texto strong {
-      color: #ffc4e8;
-    }
-
-    .pasos {
-      padding: 20px;
-    }
-
-    .pasos-titulo {
-      font-family: 'Playfair Display', serif;
-      text-align: center;
-      font-size: 21px;
-      font-weight: bold;
-      color: #ffc4e8;
-      margin-bottom: 20px;
-    }
-
-    .paso {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 17px;
-    }
-
-    .paso-num {
-      min-width: 32px;
-      height: 32px;
-      background: #e8b2e2;
-      color: #291735;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 14px;
-    }
-
-    .paso-texto strong {
-      display: block;
-      font-size: 14px;
-      color: white;
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      color: #45133f;
       font-weight: 800;
+      font-size: 16px;
+      padding: 16px 32px;
+      border-radius: 50px;
+      background: linear-gradient(100deg, #ffc4e8, #dca8ff);
+      box-shadow: 0 7px 25px rgba(255,126,207,.35);
+      transition: .25s;
     }
 
-    .paso-texto span {
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(255,126,207,.5);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      color: #ffc6e8;
+      margin: 45px 0 22px;
+    }
+
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .game {
+      padding: 23px 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.20);
+      transition: .2s;
+    }
+
+    .game:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,.16);
+    }
+
+    .game .emoji {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .game h3 {
+      color: #ffd1ed;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .game p {
+      color: #e8d2eb;
+      font-size: 13px;
+    }
+
+    .numbers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .number {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f9b8e2, #b98be8);
+      color: #39143d;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 5px 18px rgba(0,0,0,.25);
+    }
+
+    .info {
+      max-width: 680px;
+      margin: 35px auto;
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+    }
+
+    .info h3 {
+      font-family: 'Playfair Display', serif;
+      color: #ffc6e8;
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    .info p {
+      color: #ead9ed;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    footer {
+      color: #cbb5d0;
       font-size: 12px;
-      color: #bba9c7;
+      line-height: 1.7;
+      margin-top: 40px;
     }
 
-    .footer {
-      text-align: center;
-      padding: 20px;
-      font-size: 11px;
-      color: #8c7898;
-      border-top: 1px solid #3a2945;
+    footer a {
+      color: #ffc6e8;
+    }
+
+    @media (max-width: 500px) {
+      .main-card {
+        padding: 28px 17px;
+      }
+
+      .subtitle {
+        font-size: 15px;
+      }
+
+      .button {
+        width: 100%;
+        max-width: 300px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <div id="liveToast" class="live-toast">
-    ⚡ <span id="toastUser">Lucas M.</span>
-    acaba de reclamar su bono de
-    <span id="toastMonto">$6.000</span> hace un momento.
-  </div>
+  <main class="container">
 
-  <div class="header">
-    <div class="header-logo">🎰 CASINO VIP</div>
-    <div class="header-sub">Plataforma oficial de juegos</div>
-  </div>
+    <div class="top-label">✦ EXPERIENCIA VIP ✦</div>
 
-  <div class="hero">
-    <div class="badge">🔥 OFERTA LIMITADA</div>
-    <h1>Conseguí tu<br><span>Bono de Bienvenida</span></h1>
-    <p class="hero-sub">Depositá hoy y ganá saldo extra</p>
-  </div>
+    <h1>
+      BIENVENIDOS
+      <span>AL MUNDO VIP</span>
+    </h1>
 
-  <div class="timer-container">
-    ⏱️ Tu reserva expira en:
-    <strong id="countdown">10:00</strong>
-  </div>
+    <p class="subtitle">
+      Viví una experiencia diferente, descubrí nuestros juegos
+      y conocé todos los beneficios disponibles.
+    </p>
 
-  <div class="bono-box" id="bonoBox">
-    <div class="bono-titulo">💰 Bono de bienvenida</div>
-    <div class="bono-monto">100%</div>
-    <div class="bono-monto-sub">en tu primer depósito</div>
-    <div class="bono-desc">Depositás $3.000 → jugás con $6.000</div>
-    <div class="bono-cta-hint">👆 Tocá aquí para reclamarlo</div>
-  </div>
+    <section class="main-card">
+      <div class="gift">🎁</div>
 
-  <div class="beneficios">
+      <h2>¡Un regalo especial para vos!</h2>
 
-    <div class="beneficio-item">
-      <div class="beneficio-icon">⚡</div>
-      <div class="beneficio-texto">
-        <strong>Acreditación inmediata</strong>
-        <span>Fichas en tu cuenta en minutos</span>
+      <div class="bonus">
+        100<small>%</small>
       </div>
-    </div>
 
-    <div class="beneficio-item">
-      <div class="beneficio-icon">🎮</div>
-      <div class="beneficio-texto">
-        <strong>+500 juegos disponibles</strong>
-        <span>Slots, ruleta, blackjack y más</span>
+      <p class="description">
+        BONIFICACIÓN DE BIENVENIDA<br>
+        Consultá las condiciones y disponibilidad
+        de esta promoción antes de participar.
+      </p>
+
+      <a class="button" href="https://wa.me/TU_NUMERO" target="_blank">
+        💗 QUIERO MÁS INFORMACIÓN
+      </a>
+    </section>
+
+    <h2 class="section-title">Descubrí nuestros juegos</h2>
+
+    <div class="games">
+
+      <div class="game">
+        <div class="emoji">🍬</div>
+        <h3>Sweet Games</h3>
+        <p>Colores y diversión</p>
       </div>
-    </div>
 
-    <div class="beneficio-item">
-      <div class="beneficio-icon">💸</div>
-      <div class="beneficio-texto">
-        <strong>Retiros rápidos</strong>
-        <span>Transferencia en el día</span>
+      <div class="game">
+        <div class="emoji">💎</div>
+        <h3>Juegos VIP</h3>
+        <p>Una experiencia especial</p>
       </div>
-    </div>
 
-    <div class="beneficio-item">
-      <div class="beneficio-icon">🔒</div>
-      <div class="beneficio-texto">
-        <strong>100% seguro</strong>
-        <span>Plataforma verificada y confiable</span>
+      <div class="game">
+        <div class="emoji">🃏</div>
+        <h3>Jokers</h3>
+        <p>Descubrí las opciones</p>
       </div>
-    </div>
 
-  </div>
-
-  <div class="urgencia">
-    ⏰ <strong>¡Quedan pocas plazas hoy!</strong><br>
-    Esta oferta vence a las 23:59 hs
-  </div>
-
-  <div class="cta-section">
-    <button id="btnWhatsapp" class="btn-whatsapp">
-      💬 QUIERO MI BONO
-    </button>
-    <div class="btn-sub">
-      Atención por WhatsApp
-    </div>
-  </div>
-
-  <div class="social-proof">
-    <div class="avatares">
-      <div class="avatar">👨</div>
-      <div class="avatar">👩</div>
-      <div class="avatar">👨</div>
-      <div class="avatar">👩</div>
-      <div class="avatar">👨</div>
-    </div>
-    <div class="social-texto">
-      <strong>+2.847 personas</strong>
-      reclamaron su bono esta semana
-    </div>
-  </div>
-
-  <div class="pasos">
-    <div class="pasos-titulo">📋 ¿Cómo funciona?</div>
-
-    <div class="paso">
-      <div class="paso-num">1</div>
-      <div class="paso-texto">
-        <strong>Escribinos por WhatsApp</strong>
-        <span>Hacé clic en cualquier botón</span>
+      <div class="game">
+        <div class="emoji">✨</div>
+        <h3>Más juegos</h3>
+        <p>Conocé el catálogo</p>
       </div>
+
     </div>
 
-    <div class="paso">
-      <div class="paso-num">2</div>
-      <div class="paso-texto">
-        <strong>Recibís tu código de bono</strong>
-        <span>Te lo enviamos al instante</span>
-      </div>
+    <h2 class="section-title">Un espacio para vos</h2>
+
+    <p class="subtitle">
+      Consultá por WhatsApp para conocer las opciones,
+      promociones vigentes y condiciones de participación.
+    </p>
+
+    <div class="numbers">
+      <div class="number">7</div>
+      <div class="number">12</div>
+      <div class="number">24</div>
+      <div class="number">33</div>
+      <div class="number">45</div>
     </div>
 
-    <div class="paso">
-      <div class="paso-num">3</div>
-      <div class="paso-texto">
-        <strong>Cargás fichas y jugás</strong>
-        <span>Con tu bono del 100% activado</span>
-      </div>
+    <div class="info">
+      <h3>💜 Atención personalizada</h3>
+      <p>
+        Estamos para ayudarte. Escribinos y recibí información
+        sobre las opciones disponibles.
+      </p>
+      <br>
+      <a class="button" href="https://wa.me/TU_NUMERO" target="_blank">
+        HABLAR POR WHATSAPP
+      </a>
     </div>
-  </div>
 
-  <div class="floating-bar">
-    <button id="btnFloating" class="floating-btn">
-      💬 RECLAMAR MI BONO
-    </button>
-  </div>
+    <footer>
+      <p>Solo para mayores de 18 años.</p>
+      <p>Participá responsablemente. El juego debe ser una forma de entretenimiento.</p>
+      <p>Las promociones están sujetas a condiciones y disponibilidad.</p>
+      <p>© 2026 - Experiencia VIP</p>
+    </footer>
 
-  <div class="footer">
-    © 2026 Casino VIP · Jugá con responsabilidad · +18
-  </div>
-
-  <script>
-    let yaRedirigido = false;
-
-    function generarREF() {
-      let ref = sessionStorage.getItem('casino_ref');
-
-      if (!ref) {
-        ref = 'REF-' + Math.floor(100000 + Math.random() * 900000);
-        sessionStorage.setItem('casino_ref', ref);
-      }
-
-      return ref;
-    }
-
-    function obtenerNumeroActivo() {
-      const activos = WHATSAPP_NUMEROS.filter(n => n.activo);
-
-      if (activos.length === 0) {
-        alert("Configuración de WhatsApp en mantenimiento.");
-        return null;
-      }
-
-      let indexAsignado = sessionStorage.getItem('whatsapp_rotador_idx');
-
-      if (indexAsignado === null) {
-        let globalIdx = parseInt(
-          localStorage.getItem('rotador_global_idx') || '0'
-        );
-
-        indexAsignado = globalIdx % activos.length;
-
-        localStorage.setItem(
-          'rotador_global_idx',
-          (globalIdx + 1) % WHATSAPP_NUMEROS.length
-        );
-
-        sessionStorage.setItem('whatsapp_rotador_idx', indexAsignado);
-      }
-
-      return activos[parseInt(indexAsignado) % activos.length].telefono;
-    }
-
-    function irAWhatsapp() {
-      if (yaRedirigido) return;
-
-      const ref = generarREF();
-      const numeroSeleccionado = obtenerNumeroActivo();
-
-      if (!numeroSeleccionado) return;
-
-      yaRedirigido = true;
-
-      if (typeof fbq === 'function') {
-        fbq('track', 'Lead', {}, { eventID: ref });
-      }
-
-      const mensaje = encodeURIComponent(
-        `Hola! Quiero mas informacion \nREF: ${ref}`
-      );
-
-      window.location.href =
-        `https://api.whatsapp.com/send?phone=${numeroSeleccionado}&text=${mensaje}`;
-    }
-
-    function iniciarContador() {
-      let tiempoRestante = sessionStorage.getItem('tiempo_oferta');
-
-      tiempoRestante = tiempoRestante
-        ? parseInt(tiempoRestante)
-        : 600;
-
-      const display = document.getElementById('countdown');
-
-      setInterval(() => {
-        if (tiempoRestante <= 0) {
-          tiempoRestante = 600;
-        }
-
-        tiempoRestante--;
-
-        sessionStorage.setItem('tiempo_oferta', tiempoRestante);
-
-        let minutos = Math.floor(tiempoRestante / 60);
-        let segundos = tiempoRestante % 60;
-
-        display.textContent =
-          `${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
-
-      }, 1000);
-    }
-
-    function iniciarToastSocial() {
-      const nombres = [
-        "Lucas M.", "Mariana R.", "Esteban G.",
-        "Florencia P.", "Martín L.", "Romina S."
-      ];
-
-      const montos = [
-        "$6.000", "$10.000", "$4.500", "$12.000", "$8.000"
-      ];
-
-      const toast = document.getElementById('liveToast');
-      const txtUser = document.getElementById('toastUser');
-      const txtMonto = document.getElementById('toastMonto');
-
-      setInterval(() => {
-        txtUser.textContent =
-          nombres[Math.floor(Math.random() * nombres.length)];
-
-        txtMonto.textContent =
-          montos[Math.floor(Math.random() * montos.length)];
-
-        toast.classList.add('show');
-
-        setTimeout(() => {
-          toast.classList.remove('show');
-        }, 4000);
-
-      }, 12000);
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      generarREF();
-      iniciarContador();
-      setTimeout(iniciarToastSocial, 3000);
-
-      document.getElementById('btnWhatsapp')
-        .addEventListener('click', irAWhatsapp);
-
-      document.getElementById('bonoBox')
-        .addEventListener('click', irAWhatsapp);
-
-      document.getElementById('btnFloating')
-        .addEventListener('click', irAWhatsapp);
-    });
-  </script>
+  </main>
 
 </body>
 </html>
