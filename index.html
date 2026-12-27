@@ -1,0 +1,362 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎰 Conseguí tu Bono de Bienvenida</title>
+
+  <script>
+    // ════════════════════════════════════════════════════════════════
+    // CONFIGURACIÓN — ROTADOR DE 4 NÚMEROS (FAILOVER EN CALIENTE)
+    // ════════════════════════════════════════════════════════════════
+    const PIXEL_ID = '1884549586233481';
+
+    // Para desactivar o reemplazar un número caído sin tocar Meta Ads:
+    // Cambiá "activo: true" a "activo: false" o modificá el número de teléfono.
+    const WHATSAPP_NUMEROS = [
+      { telefono: '5492236934731', activo: true },
+      { telefono: '5492236940500', activo: true }, // <--- Reemplazá por tu 2do número
+      { telefono: '5492236938867', activo: true }, // <--- Reemplazá por tu 3er número
+      { telefono: '5492236941443', activo: true }  // <--- Reemplazá por tu 4to número
+    ];
+  </script>
+
+  <!-- META PIXEL -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2141536543066953&ev=PageView&noscript=1"/>
+  </noscript>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+      min-height: 100vh;
+      color: white;
+      padding-bottom: 90px;
+    }
+
+    .header {
+      background: linear-gradient(90deg, #1a1a2e, #0d0d1a);
+      border-bottom: 2px solid #FFD700;
+      padding: 12px 20px;
+      text-align: center;
+    }
+    .header-logo { font-size: 22px; font-weight: bold; color: #FFD700; letter-spacing: 2px; }
+    .header-sub  { font-size: 11px; color: #aaa; margin-top: 2px; }
+
+    .hero { text-align: center; padding: 30px 20px 20px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,215,0,0.15);
+      border: 1px solid #FFD700;
+      color: #FFD700;
+      font-size: 12px; font-weight: bold;
+      padding: 5px 16px; border-radius: 20px;
+      margin-bottom: 14px; letter-spacing: 1px;
+    }
+    .hero h1 {
+      font-size: 32px; font-weight: 900;
+      line-height: 1.2; margin-bottom: 10px;
+    }
+    .hero h1 span { color: #FFD700; text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+    .hero-sub { font-size: 16px; color: #ccc; margin-bottom: 15px; }
+
+    /* CONTADOR REGRESIVO */
+    .timer-container {
+      background: rgba(255, 165, 0, 0.1);
+      border: 1px dashed #FFA500;
+      border-radius: 10px;
+      padding: 8px 15px;
+      margin: 0 20px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #ffd27f;
+    }
+    .timer-container strong { color: #FFD700; font-size: 15px; font-family: monospace; }
+
+    @keyframes pulso {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .bono-box {
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 0 20px 25px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(255,215,0,0.3);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      user-select: none;
+      animation: pulso 2s infinite ease-in-out;
+    }
+    .bono-box:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 40px rgba(255,215,0,0.5);
+    }
+    .bono-box:active { transform: translateY(0) scale(0.98); }
+
+    .bono-titulo     { color: #1a1a2e; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+    .bono-monto      { color: #1a1a2e; font-size: 68px; font-weight: 900; line-height: 1; margin: 5px 0; }
+    .bono-monto-sub  { color: #1a1a2e; font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+    .bono-desc       { color: #3a2000; font-size: 14px; }
+    .bono-cta-hint   { margin-top: 10px; font-size: 12px; color: #5a3000; font-weight: bold; letter-spacing: 0.5px; }
+
+    .beneficios { padding: 0 20px 20px; }
+    .beneficio-item {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 12px 15px; margin-bottom: 10px;
+    }
+    .beneficio-icon { font-size: 24px; min-width: 36px; text-align: center; }
+    .beneficio-texto strong { display: block; font-size: 14px; color: #FFD700; }
+    .beneficio-texto span   { font-size: 12px; color: #aaa; }
+
+    .urgencia {
+      background: rgba(255,82,82,0.1);
+      border: 1px solid rgba(255,82,82,0.3);
+      border-radius: 10px; padding: 12px 15px;
+      margin: 0 20px 20px; text-align: center;
+      font-size: 13px; color: #ff8a80;
+    }
+    .urgencia strong { color: #ff5252; }
+
+    .cta-section { padding: 0 20px 15px; }
+    .btn-whatsapp {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      width: 100%; padding: 18px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white; text-decoration: none;
+      border-radius: 14px; font-size: 20px; font-weight: 900;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      transition: all 0.2s; cursor: pointer; border: none;
+      animation: pulso 2s infinite ease-in-out;
+    }
+    .btn-whatsapp:hover  { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,211,102,0.5); }
+    .btn-whatsapp:active { transform: translateY(0); }
+    .btn-sub { text-align: center; font-size: 12px; color: #25D366; margin-top: 8px; font-weight: bold; }
+
+    /* BARRA FLOTANTE FIJA ABAJO */
+    .floating-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(15, 15, 26, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255,215,0,0.2);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: center;
+      z-index: 999;
+    }
+    .floating-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; max-width: 420px; padding: 14px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white; text-decoration: none;
+      border-radius: 12px; font-size: 16px; font-weight: 900;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.4);
+      cursor: pointer; border: none;
+    }
+
+    /* NOTIFICACIÓN FLOTANTE DE PRUEBA SOCIAL EN VIVO */
+    .live-toast {
+      position: fixed;
+      top: 75px;
+      left: 15px;
+      background: rgba(20, 20, 35, 0.95);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      border-left: 4px solid #FFD700;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: white;
+      z-index: 998;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.4s ease;
+      pointer-events: none;
+      max-width: 280px;
+    }
+    .live-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .live-toast span { color: #FFD700; font-weight: bold; }
+
+    .social-proof { padding: 15px 20px; text-align: center; }
+    .avatares { display: flex; justify-content: center; margin-bottom: 8px; }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 2px solid #1a1a2e; margin-left: -8px;
+      font-size: 18px; display: flex; align-items: center;
+      justify-content: center; background: #333;
+    }
+    .social-texto { font-size: 13px; color: #aaa; }
+    .social-texto strong { color: #FFD700; }
+
+    .pasos { padding: 20px; }
+    .pasos-titulo { text-align: center; font-size: 16px; font-weight: bold; color: #FFD700; margin-bottom: 15px; }
+    .paso { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .paso-num {
+      min-width: 30px; height: 30px; background: #FFD700;
+      color: #1a1a2e; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 14px;
+    }
+    .paso-texto strong { display: block; font-size: 14px; color: white; }
+    .paso-texto span   { font-size: 12px; color: #888; }
+
+    .footer {
+      text-align: center; padding: 20px;
+      font-size: 11px; color: #555;
+      border-top: 1px solid #222;
+    }
+  
+
+    /* RENOVACIÓN VISUAL: estilo videojuego neón */
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Oxanium:wght@500;600;700;800&display=swap');
+    body {
+      font-family: 'Nunito', sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 8%, rgba(218,45,255,.30), transparent 34%),
+        radial-gradient(ellipse at 90% 28%, rgba(0,211,255,.20), transparent 32%),
+        radial-gradient(ellipse at 50% 85%, rgba(255,45,160,.16), transparent 38%),
+        linear-gradient(145deg, #09051b 0%, #160b35 48%, #080d25 100%);
+      color: #fff;
+    }
+    .header {
+      background: linear-gradient(90deg, rgba(30,10,67,.96), rgba(10,12,42,.96));
+      border-bottom: 2px solid #e94bff;
+      box-shadow: 0 5px 28px rgba(214,55,255,.24);
+    }
+    .header-logo {
+      font-family: 'Oxanium', sans-serif;
+      color: #ffe66d;
+      text-shadow: 0 0 14px rgba(255,90,225,.7);
+    }
+    .header-sub { color: #d8c9f5; }
+    .hero { padding-top: 32px; }
+    .badge {
+      background: linear-gradient(90deg, rgba(255,65,177,.22), rgba(129,76,255,.24));
+      border: 1px solid #f45bdb;
+      color: #ffd5f4;
+      box-shadow: 0 0 20px rgba(239,65,208,.22);
+    }
+    .hero h1 {
+      font-family: 'Oxanium', sans-serif;
+      letter-spacing: -.5px;
+      text-shadow: 0 4px 20px rgba(0,0,0,.45);
+    }
+    .hero h1 span {
+      color: #ffe66d;
+      text-shadow: 0 0 8px rgba(255,220,80,.55), 0 0 24px rgba(255,65,201,.35);
+    }
+    .hero-sub { color: #e2d8f5; }
+    .hero-personajes {
+      display: block;
+      width: min(100%, 390px);
+      max-height: 340px;
+      object-fit: contain;
+      margin: 8px auto 4px;
+      filter: drop-shadow(0 12px 28px rgba(181,48,255,.35));
+    }
+    .timer-container {
+      background: rgba(255,75,185,.10);
+      border: 1px dashed #ff71d1;
+      color: #ffd1ee;
+      box-shadow: 0 0 18px rgba(255,75,185,.10);
+    }
+    .timer-container strong { color: #ffe66d; }
+    .bono-box {
+      background: linear-gradient(135deg, #ffe66d 0%, #ffb0df 52%, #bda0ff 100%);
+      box-shadow: 0 10px 34px rgba(231,69,226,.28), inset 0 1px 0 rgba(255,255,255,.7);
+      border: 1px solid rgba(255,255,255,.65);
+    }
+    .bono-titulo, .bono-monto, .bono-monto-sub { color: #241044; }
+    .bono-monto { font-size: clamp(38px, 10vw, 54px); letter-spacing: -1.5px; }
+    .bono-monto-sub { font-size: 27px; }
+    .bono-desc { color: #3d2457; }
+    .bono-cta-hint { color: #5b276e; }
+    .beneficio-item {
+      background: linear-gradient(110deg, rgba(96,54,160,.24), rgba(26,174,205,.10));
+      border: 1px solid rgba(213,151,255,.25);
+      box-shadow: 0 6px 20px rgba(0,0,0,.14);
+    }
+    .beneficio-texto strong { color: #ffe66d; }
+    .beneficio-texto span { color: #d2c5e8; }
+    .urgencia {
+      background: rgba(255,73,153,.12);
+      border: 1px solid rgba(255,105,188,.38);
+      color: #ffd2e8;
+    }
+    .urgencia strong { color: #ff8fd0; }
+    .btn-whatsapp, .floating-btn {
+      background: linear-gradient(110deg, #13c987, #087eaa 58%, #5b3be8);
+      border: 1px solid rgba(255,255,255,.24);
+      box-shadow: 0 7px 26px rgba(17,199,170,.28);
+      font-family: 'Oxanium', sans-serif;
+      letter-spacing: .4px;
+    }
+    .btn-sub { color: #83f3d0; }
+    .floating-bar {
+      background: rgba(11,7,31,.94);
+      border-top: 1px solid rgba(225,100,255,.35);
+    }
+    .live-toast {
+      background: rgba(24,12,52,.97);
+      border: 1px solid rgba(226,112,255,.5);
+      border-left: 4px solid #ff69d4;
+    }
+    .live-toast span { color: #ffe66d; }
+    .avatar { border-color: #241044; background: #593b83; }
+    .social-texto { color: #d2c5e8; }
+    .social-texto strong { color: #ffe66d; }
+    .pasos-titulo { color: #ffe66d; font-family: 'Oxanium', sans-serif; }
+    .paso-num {
+      background: linear-gradient(135deg, #ffe66d, #ff8dd6);
+      color: #251044;
+      box-shadow: 0 0 14px rgba(255,105,212,.25);
+    }
+    .paso-texto span { color: #b9aacd; }
+    .footer { color: #9a8bb2; border-top-color: rgba(218,151,255,.18); }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 29px; }
+      .hero-personajes { width: min(100%, 330px); max-height: 290px; }
+      .bono-monto { font-size: 62px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NOTIFICACIÓN FLOTANTE DINÁMICA -->
+  <div id="liveToast" class="live-toast">
+    ⚡ <span id="toastUser">Lucas M.</span> consultó por su beneficio de <span id="toastMonto">$6.000</span> hace un momento.
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-logo">🎰 CASINO VIP</div>
+    <div class="header-sub">Plataforma oficial de juegos</div>
+  </div>
