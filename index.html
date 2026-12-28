@@ -1,381 +1,196 @@
-═════════════════════════════════════════════════════════
-    // CONFIGURACIÓN — ROTADOR DE 4 NÚMEROS (FAILOVER EN CALIENTE)
-    // ════════════════════════════════════════════════════════════════
-    const PIXEL_ID = '1787042329000688';
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triplica tu carga</title>
 
-    // Para desactivar o reemplazar un número caído sin tocar Meta Ads:
-    // Cambiá "activo: true" a "activo: false" o modificá el número de teléfono.
-    const WHATSAPP_NUMEROS = [
-      { telefono: '5492236797624', activo: true },
-      { telefono: '5492230000001', activo: true }, // <--- Reemplazá por tu 2do número
-      { telefono: '5492230000002', activo: true }, // <--- Reemplazá por tu 3er número
-      { telefono: '5492230000003', activo: true }  // <--- Reemplazá por tu 4to número
-    ];
-  </script>
+<!-- CONFIGURACIÓN -->
+<script>
+const WHATSAPP_NUMBER = "549XXXXXXXXXX";
+const WHATSAPP_MESSAGE = "¡Hola! Quiero triplicar mi carga.";
+const META_PIXEL_ID = "";
+</script>
 
-  <!-- META PIXEL -->
-  <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', PIXEL_ID);
-    fbq('track', 'PageView');
-  </script>
-  <noscript>
-    <img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=2141536543066953&ev=PageView&noscript=1"/>
-  </noscript>
+<!-- META PIXEL -->
+<script>
+if (META_PIXEL_ID.trim() !== "") {
+!function(f,b,e,v,n,t,s){
+if(f.fbq)return;
+n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];
+t=b.createElement(e);t.async=!0;
+t.src=v;
+s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s);
+}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',META_PIXEL_ID);
+fbq('track','PageView');
+}
+</script>
 
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
 
-  <!-- Letras elegantes -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+body {
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#ffe1f0,#e8d5ff);
+padding: 20px;
+}
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+.promo {
+width: 100%;
+max-width: 900px;
+min-height: 520px;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 40px 20px;
+border-radius: 30px;
+background: linear-gradient(135deg,#ff82bd,#d5a0ff,#9876e8);
+box-shadow: 0 20px 50px #a67cc655;
+position: relative;
+overflow: hidden;
+}
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      color: #fff;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 10%, #8d4ca8 0, transparent 35%),
-        radial-gradient(circle at 90% 80%, #c64e91 0, transparent 35%),
-        linear-gradient(145deg, #180d29, #32123e 55%, #190d2d);
-      overflow-x: hidden;
-    }
+.content {
+max-width: 650px;
+position: relative;
+z-index: 2;
+}
 
-    .container {
-      width: 100%;
-      max-width: 950px;
-      margin: auto;
-      padding: 25px 18px 45px;
-      text-align: center;
-    }
+.tag {
+display: inline-block;
+color: white;
+border: 1px solid white;
+padding: 12px 22px;
+border-radius: 30px;
+margin-bottom: 25px;
+font-size: 13px;
+font-weight: bold;
+letter-spacing: 2px;
+}
 
-    .top-label {
-      display: inline-block;
-      padding: 9px 22px;
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 30px;
-      background: rgba(255,255,255,.10);
-      color: #ffd9f0;
-      font-size: 12px;
-      letter-spacing: 3px;
-      margin-bottom: 25px;
-    }
+h1 {
+font-size: clamp(50px,9vw,95px);
+line-height: 1;
+color: white;
+font-weight: 900;
+text-shadow: 0 5px 10px #7545a655;
+}
 
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(42px, 8vw, 76px);
-      line-height: 1.05;
-      color: #fff;
-      text-shadow: 0 4px 25px rgba(255,120,205,.4);
-      margin-bottom: 15px;
-    }
+.subtitle {
+color: white;
+font-size: 20px;
+margin: 25px 0 35px;
+line-height: 1.5;
+}
 
-    h1 span {
-      display: block;
-      color: #ffb6e2;
-    }
+.button {
+display: inline-block;
+padding: 20px 35px;
+background: white;
+color: #854bb5;
+border-radius: 50px;
+text-decoration: none;
+font-size: 17px;
+font-weight: bold;
+box-shadow: 0 10px 25px #6e3c8c44;
+transition: .3s;
+}
 
-    .subtitle {
-      color: #f4d9f0;
-      font-size: 17px;
-      line-height: 1.6;
-      max-width: 620px;
-      margin: 0 auto 30px;
-    }
+.button:hover {
+transform: scale(1.05);
+}
 
-    .main-card {
-      position: relative;
-      max-width: 680px;
-      margin: 30px auto;
-      padding: 35px 22px;
-      border-radius: 28px;
-      border: 1px solid rgba(255,255,255,.35);
-      background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.06));
-      box-shadow: 0 20px 60px rgba(0,0,0,.35);
-      backdrop-filter: blur(12px);
-    }
+.decor {
+position: absolute;
+color: #ffffff88;
+font-size: 55px;
+}
 
-    .gift {
-      font-size: 58px;
-      margin-bottom: 12px;
-    }
+.decor1 {
+top: 30px;
+right: 40px;
+}
 
-    .main-card h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 5vw, 42px);
-      color: #ffd1ec;
-      margin-bottom: 12px;
-    }
+.decor2 {
+bottom: 30px;
+left: 40px;
+}
 
-    .bonus {
-      font-size: clamp(55px, 10vw, 90px);
-      font-weight: 800;
-      line-height: 1.1;
-      color: #fff;
-      text-shadow: 0 0 25px #f47cc9;
-      margin: 15px 0;
-    }
-
-    .bonus small {
-      font-size: 25px;
-      color: #ffb9e5;
-    }
-
-    .description {
-      color: #f6e5f4;
-      font-size: 16px;
-      line-height: 1.7;
-      margin-bottom: 25px;
-    }
-
-    .button {
-      display: inline-block;
-      text-decoration: none;
-      color: #45133f;
-      font-weight: 800;
-      font-size: 16px;
-      padding: 16px 32px;
-      border-radius: 50px;
-      background: linear-gradient(100deg, #ffc4e8, #dca8ff);
-      box-shadow: 0 7px 25px rgba(255,126,207,.35);
-      transition: .25s;
-    }
-
-    .button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 32px rgba(255,126,207,.5);
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 34px;
-      color: #ffc6e8;
-      margin: 45px 0 22px;
-    }
-
-    .games {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 15px;
-      margin: 25px 0;
-    }
-
-    .game {
-      padding: 23px 12px;
-      border-radius: 20px;
-      background: rgba(255,255,255,.10);
-      border: 1px solid rgba(255,255,255,.20);
-      transition: .2s;
-    }
-
-    .game:hover {
-      transform: translateY(-4px);
-      background: rgba(255,255,255,.16);
-    }
-
-    .game .emoji {
-      font-size: 38px;
-      margin-bottom: 10px;
-    }
-
-    .game h3 {
-      color: #ffd1ed;
-      font-size: 16px;
-      margin-bottom: 5px;
-    }
-
-    .game p {
-      color: #e8d2eb;
-      font-size: 13px;
-    }
-
-    .numbers {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin: 25px 0;
-    }
-
-    .number {
-      width: 58px;
-      height: 58px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #f9b8e2, #b98be8);
-      color: #39143d;
-      font-size: 20px;
-      font-weight: 800;
-      box-shadow: 0 5px 18px rgba(0,0,0,.25);
-    }
-
-    .info {
-      max-width: 680px;
-      margin: 35px auto;
-      padding: 25px;
-      border-radius: 20px;
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.15);
-    }
-
-    .info h3 {
-      font-family: 'Playfair Display', serif;
-      color: #ffc6e8;
-      font-size: 26px;
-      margin-bottom: 12px;
-    }
-
-    .info p {
-      color: #ead9ed;
-      line-height: 1.7;
-      font-size: 14px;
-    }
-
-    footer {
-      color: #cbb5d0;
-      font-size: 12px;
-      line-height: 1.7;
-      margin-top: 40px;
-    }
-
-    footer a {
-      color: #ffc6e8;
-    }
-
-    @media (max-width: 500px) {
-      .main-card {
-        padding: 28px 17px;
-      }
-
-      .subtitle {
-        font-size: 15px;
-      }
-
-      .button {
-        width: 100%;
-        max-width: 300px;
-      }
-    }
-  </style>
+@media(max-width:500px) {
+.promo {
+min-height: 550px;
+}
+.subtitle {
+font-size: 17px;
+}
+.button {
+font-size: 15px;
+}
+}
+</style>
 </head>
 
 <body>
 
-  <main class="container">
+<div class="promo">
 
-    <div class="top-label">✦ EXPERIENCIA VIP ✦</div>
+<div class="decor decor1">✦</div>
+<div class="decor decor2">✧</div>
 
-    <h1>
-      BIENVENIDOS
-      <span>AL MUNDO VIP</span>
-    </h1>
+<div class="content">
 
-    <p class="subtitle">
-      Viví una experiencia diferente, descubrí nuestros juegos
-      y conocé todos los beneficios disponibles.
-    </p>
+<div class="tag">
+¡APROVECHÁ ESTA OPORTUNIDAD!
+</div>
 
-    <section class="main-card">
-      <div class="gift">🎁</div>
+<h1>TRIPLICA<br>TU CARGA</h1>
 
-      <h2>¡Un regalo especial para vos!</h2>
+<p class="subtitle">
+Hacé clic y escribinos por WhatsApp para recibir más información.
+</p>
 
-      <div class="bonus">
-        TRIPLICA<small></small>
-      </div>
+<a class="button" id="whatsapp" href="#">
+💬 TRIPLICAR MI CARGA AHORA
+</a>
 
-      <p class="description">
-        TUS CARGAS<br>
-        Consultá las condiciones y disponibilidad
-        de esta promoción.
-      </p>
+</div>
+</div>
 
-      <a class="button" href="https://wa.me/TU_NUMERO" target="_blank">
-        💗 QUIERO MÁS INFORMACIÓN
-      </a>
-    </section>
+<script>
+const link = document.getElementById("whatsapp");
+const numero = WHATSAPP_NUMBER.replace(/\D/g, "");
 
-    <h2 class="section-title">Descubrí nuestros juegos</h2>
+if (numero && !numero.includes("X")) {
+link.href = "https://wa.me/" + numero +
+"?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+} else {
+link.addEventListener("click", function(e) {
+e.preventDefault();
+alert("Configurá tu número de WhatsApp en el código.");
+});
+}
 
-    <div class="games">
-
-      <div class="game">
-        <div class="emoji">🍬</div>
-        <h3>Sweet Games</h3>
-        <p>Colores y diversión</p>
-      </div>
-
-      <div class="game">
-        <div class="emoji">💎</div>
-        <h3>Juegos VIP</h3>
-        <p>Una experiencia especial</p>
-      </div>
-
-      <div class="game">
-        <div class="emoji">🃏</div>
-        <h3>Jokers</h3>
-        <p>Descubrí las opciones</p>
-      </div>
-
-      <div class="game">
-        <div class="emoji">✨</div>
-        <h3>Más juegos</h3>
-        <p>Conocé el catálogo</p>
-      </div>
-
-    </div>
-
-    <h2 class="section-title">Un espacio para vos</h2>
-
-    <p class="subtitle">
-      Consultá por WhatsApp para conocer las opciones,
-      promociones vigentes y condiciones de participación.
-    </p>
-
-    <div class="numbers">
-      <div class="number">7</div>
-      <div class="number">12</div>
-      <div class="number">24</div>
-      <div class="number">33</div>
-      <div class="number">45</div>
-    </div>
-
-    <div class="info">
-      <h3>💜 Atención personalizada</h3>
-      <p>
-        Estamos para ayudarte. Escribinos y recibí información
-        sobre las opciones disponibles.
-      </p>
-      <br>
-      <a class="button" href="https://wa.me/TU_NUMERO" target="_blank">
-        HABLAR POR WHATSAPP
-      </a>
-    </div>
-
-    <footer>
-      <p>Solo para mayores de 18 años.</p>
-      <p>Participá responsablemente. El juego debe ser una forma de entretenimiento.</p>
-      <p>Las promociones están sujetas a condiciones y disponibilidad.</p>
-      <p>© 2024 - Experiencia VIP</p>
-    </footer>
-
-  </main>
+if (typeof fbq === "function") {
+link.addEventListener("click", function() {
+fbq("track","Contact");
+});
+}
+</script>
 
 </body>
-</html>
+</html> 
